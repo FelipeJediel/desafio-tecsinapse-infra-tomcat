@@ -32,3 +32,13 @@ resource "aws_eks_node_group" "tomcat" {
 
   depends_on = [aws_iam_role_policy_attachment.eks_nodes]
 }
+resource "aws_eks_pod_identity_association" "vpc_cni" {
+  cluster_name    = aws_eks_cluster.homologacao.name
+  namespace       = "kube-system"
+  service_account = "aws-node"
+  role_arn        = aws_iam_role.vpc_cni.arn
+}
+resource "aws_eks_addon" "pod_identity_agent" {
+  cluster_name = aws_eks_cluster.homologacao.name
+  addon_name   = "eks-pod-identity-agent"
+}
