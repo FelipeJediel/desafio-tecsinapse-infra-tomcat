@@ -1,0 +1,6 @@
+# Exemplo de região. Ajuste para a região de homologação da equipe.
+aws_region = "us-east-1"
+
+# Substitua pelo IP público de saída da equipe em formato CIDR.
+# O endereço abaixo é reservado para documentação.
+eks_admin_cidr = "203.0.113.10/32"
