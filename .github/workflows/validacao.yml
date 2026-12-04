@@ -1,0 +1,38 @@
+name: Validação da infraestrutura
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.14.8"
+
+      - name: Conferir formatação do Terraform
+        run: terraform -chdir=terraform fmt -check -diff -recursive
+
+      - name: Inicializar os provedores
+        run: terraform -chdir=terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: Validar configuração do Terraform
+        run: terraform -chdir=terraform validate
+
+      - name: Validar manifests do Kubernetes
+        uses: docker://ghcr.io/yannh/kubeconform:v0.8.0-alpine
+        with:
+          entrypoint: /kubeconform
+          args: -strict -summary -kubernetes-version 1.35.0 kubernetes/
