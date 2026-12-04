@@ -2,9 +2,12 @@
 
 Ambiente de homologação para uma API Java em Tomcat, com Kubernetes no Amazon EKS e PostgreSQL no Amazon RDS. O Terraform define a infraestrutura na AWS. Para testar a publicação e o monitoramento, os manifests Kubernetes usam uma imagem oficial do Tomcat.
 
-**Início registrado no Git:** 04/12/2026 às 00:41:18 -0300 (horário de Brasília).
+### Cronograma do desafio
 
-**Conclusão da revisão:** 04/12/2026 às 03:42:00 -0300 (horário de Brasília).
+| Etapa | Data | Horário de Brasília (UTC−03:00) |
+| :--- | :---: | :---: |
+| **Início do desafio** (registrado no Git) | 04/12/2026 | **00:41:18** |
+| **Conclusão da revisão** | 04/12/2026 | **03:45:00** |
 
 ## Guia para a equipe
 
