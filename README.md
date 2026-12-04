@@ -7,7 +7,10 @@ Ambiente de homologação para uma API Java em Tomcat, com Kubernetes no Amazon 
 | Etapa | Data | Horário de Brasília (UTC−03:00) |
 | :--- | :---: | :---: |
 | **Início do desafio** (registrado no Git) | 04/12/2026 | **00:41:18** |
-| **Conclusão da revisão** | 04/12/2026 | **03:45:00** |
+| **Conclusão da implementação e da revisão principal** | 04/12/2026 | **03:45:00** |
+| **Complemento da documentação** — finalização do diagrama de arquitetura | 04/12/2026 | **09:41:01** |
+
+**Tempo total estimado:** cerca de **3h14min**, incluindo aproximadamente **10 minutos** dedicados ao diagrama.
 
 ## Guia para a equipe
 
@@ -32,9 +35,13 @@ Os roteiros local e AWS são independentes. A equipe pode clonar o repositório 
 
 ## Desenho da solução
 
-Um Service do tipo `LoadBalancer` publica o Tomcat. Na AWS, o desenho prevê um balanceador em sub-redes públicas e nós do EKS em sub-redes privadas. O PostgreSQL também fica em sub-redes privadas. Seu grupo de segurança permite conexões na porta `5432` a partir do grupo de segurança associado aos nós do EKS.
+Um Service do tipo `LoadBalancer` publica o Tomcat na porta `80` e encaminha as requisições para a porta `8080` do contêiner. Na AWS, o desenho prevê um balanceador em sub-redes públicas e nós do EKS em sub-redes privadas.
 
-A VPC usa duas zonas de disponibilidade. Para homologação, escolhi um NAT Gateway, um nó inicial e uma instância RDS Single-AZ. Isso reduz o custo inicial. Como consequência, uma falha na zona do NAT pode interromper a saída para a internet, e o banco não tem uma instância de espera em outra zona.
+O PostgreSQL também fica em sub-redes privadas. O grupo de segurança do RDS permite conexões na porta `5432` a partir do grupo de segurança associado aos nós do EKS. A linha tracejada no diagrama representa a conexão prevista para quando a API Java for publicada.
+
+A VPC usa duas zonas de disponibilidade. Para reduzir o custo da homologação, escolhi um único NAT Gateway, um nó inicial no EKS e uma instância RDS Single-AZ. Com essa configuração, uma falha na zona do NAT pode interromper a saída para a internet, e o banco fica sem uma instância de espera em outra zona.
+
+![Arquitetura de homologação na AWS com balanceador público, Tomcat no EKS e PostgreSQL no RDS](docs/desafio-tomcat.svg)
 
 | Caminho | Conteúdo |
 |---|---|
