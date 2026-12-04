@@ -8,7 +8,7 @@ Ambiente de homologação para uma API Java em Tomcat, com Kubernetes no Amazon 
 | :--- | :---: | :---: |
 | **Início do desafio** (registrado no Git) | 04/12/2026 | **00:41:18** |
 | **Conclusão da implementação e da revisão principal** | 04/12/2026 | **03:45:00** |
-| **Complemento da documentação** — finalização do diagrama de arquitetura | 04/12/2026 | **09:31 às 09:41:01** |
+| **Complemento da documentação** — finalização do diagrama de arquitetura | 04/12/2026 | **09:31 às 09:41** |
 
 | **TEMPO TOTAL ESTIMADO** |
 |:---|
